@@ -88,6 +88,7 @@ public interface MicroserviceCoursProxy {
 	<module>cours-enseignant</module>
 	<module>discovery</module>
     </modules>
+
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
