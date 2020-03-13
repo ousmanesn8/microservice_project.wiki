@@ -33,27 +33,7 @@ public List<String> loadCours() throws IOException, ParseException {
         HttpURLConnection conn = (HttpURLConnection)url.openConnection();
         conn.setRequestMethod("GET");
         conn.connect();
-        int responsecode = conn.getResponseCode();
-        if(responsecode != 200) throw new RuntimeException("HttpResponseCode: " +responsecode);
-        else {
-            Scanner sc = new Scanner(url.openStream());
-            String inline = "";
-            while(sc.hasNext())
-            {
-                inline+=sc.nextLine();
-            }
-            System.out.println("\nJSON data in string format");
-            System.out.println(inline);
-            sc.close();
-            JSONParser parse = new JSONParser();
-            JSONArray jsonArray = (JSONArray) parse.parse(inline);
-            List<String> idscours = new ArrayList<>();
-            for(int i=0; i<jsonArray.size(); i++) {
-                JSONObject jsonObject = (JSONObject) parse.parse(jsonArray.get(i).toString());
-                idscours.add((String) jsonObject.get("idcours"));
-            }
-            return idscours;
-        }
+        ...
     }
 * Apres vous pouvez faire les traitements sur la valeur renvoyée par cette fonction
 
@@ -61,21 +41,15 @@ public List<String> loadCours() throws IOException, ParseException {
 * Ajouter les dépendance précédentes en plus 
     * spring-cloud-starter-openfeign : pour le client feign permettant de se connecter aux autres microservices
     * spring-boot-starter-thymeleaf : pour la partie interface graphique
-* Créer une interface proxy et adapter en fonction du code ci-dessous
+* Créer une interface proxy et adapter en fonction du code ci-dessous : 
+
     @FeignClient(name = "microservice-cours", url = "courscontainer:9090")
 public interface MicroserviceCoursProxy {
 
     @GetMapping(value = "/cours")
     List<CoursBean> listeDesCours();
 
-    @GetMapping( value = "/cours/{id}")
-    CoursBean recupererUnCours(@PathVariable("id") int id);
-
-    @PostMapping(value = "/addOrModifyCours", consumes = MediaType.APPLICATION_JSON_VALUE)
-    public CoursBean ajouterModifierCours(@RequestBody CoursBean coursBean);
-
-    @DeleteMapping(value = "deleteCours/{id}")
-    public void supprimerCours(@PathVariable String id);
+    ...
 
 }
 
