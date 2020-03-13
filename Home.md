@@ -73,7 +73,7 @@ public interface MicroserviceCoursProxy {
 
 * Dans chaque microservice ajouter : 
 
-<parent>
+    <parent>
 	<artifactId>microservice_project</artifactId>
         <groupId>ms.multiModule</groupId>
         <version>0.0.1-SNAPSHOT</version>
@@ -81,7 +81,7 @@ public interface MicroserviceCoursProxy {
 
 * Dans le dossier microservice_project créer un pom xml et ajouter 
 
-<modules>
+    <modules>
 	<module>cours</module>
 	<module>enseignant</module>
 	<module>client-cours-enseignant</module>
