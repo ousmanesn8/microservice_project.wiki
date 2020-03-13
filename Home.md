@@ -74,31 +74,25 @@ public interface MicroserviceCoursProxy {
 
 * Dans chaque microservice ajouter : 
 
-    <parent>
-	<artifactId>microservice_project</artifactId>
-        <groupId>ms.multiModule</groupId>
-        <version>0.0.1-SNAPSHOT</version>
-    </parent>
+   - `<`parent`>`
+       -  `<`artifactId>microservice_project`</`artifactId`>`
+       -  `<`groupId>ms.multiModule`</`groupId`>`
+       -  `<`version>0.0.1-SNAPSHOT`</`version`>`
+    - `</`parent`>`
 
 * Dans le dossier microservice_project créer un pom xml et ajouter 
-
-    <modules>
-	<module>cours</module>
-	<module>enseignant</module>
-	<module>client-cours-enseignant</module>
-	<module>cours-enseignant</module>
-	<module>discovery</module>
-    </modules>
-
-<parent>
-    <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-parent</artifactId>
-    <version>2.2.2.RELEASE</version>
-    <relativePath/>
-</parent>
-
-
-
-
-
- 
+> 
+- `<`modules`>`
+        -  `<`module`>`cours`</`module`>`
+	-  `<`module`>`enseignant`</`module`>`
+	-  `<`module`>`client-cours-enseignant`</`module`>`
+	-  `<`module`>`cours-enseignant`</`module`>`
+	-  `<`module`>`discovery`</`module`>`
+- `</`modules`>`
+> 
+- `<`parent`>`
+    -  `<`groupId`>`org.springframework.boot`</`groupId`>`
+    -  `<`artifactId`>`spring-boot-starter-parent`</`artifactId`>`
+    -  `<`version`>`2.2.2.RELEASE`</`version`>`
+    -  `<`relativePath`/>`
+-  `</`parent`>`
