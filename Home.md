@@ -27,5 +27,44 @@
 
 ### Ajout du microservice qui permet de faire l'affectation d'un cours à un enseignant
 * Ajouter les dépendances précedentes
+* Pour permettre le chargement des données provenant du microservice cours voici le code : 
+public List<String> loadCours() throws IOException, ParseException {
+        URL url = new URL("http://courscontainer:9090/cours");
+        HttpURLConnection conn = (HttpURLConnection)url.openConnection();
+        conn.setRequestMethod("GET");
+        conn.connect();
+        int responsecode = conn.getResponseCode();
+        if(responsecode != 200) throw new RuntimeException("HttpResponseCode: " +responsecode);
+        else {
+
+            Scanner sc = new Scanner(url.openStream());
+            String inline = "";
+
+            while(sc.hasNext())
+
+            {
+
+                inline+=sc.nextLine();
+
+            }
+
+            System.out.println("\nJSON data in string format");
+
+            System.out.println(inline);
+
+            sc.close();
+
+            JSONParser parse = new JSONParser();
+            JSONArray jsonArray = (JSONArray) parse.parse(inline);
+            List<String> idscours = new ArrayList<>();
+            for(int i=0; i<jsonArray.size(); i++) {
+                JSONObject jsonObject = (JSONObject) parse.parse(jsonArray.get(i).toString());
+                idscours.add((String) jsonObject.get("idcours"));
+            }
+            return idscours;
+
+        }
+
+    }
 
  
