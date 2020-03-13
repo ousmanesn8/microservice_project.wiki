@@ -8,7 +8,7 @@
     * springfox-swagger-ui : pour la documentation swagger
     * spring-cloud-starter-netflix-eureka-client : pour pouvoir enregistrer le client sur le serveur eureka
 
-Ajouter le plugin docker pour pouvoir générer l'image docker ci-dessou : 
+Ajouter le plugin docker pour pouvoir générer l'image docker ci-dessous : 
 <plugin>
         <groupId>com.spotify</groupId>
              <artifactId>dockerfile-maven-plugin</artifactId>
@@ -26,3 +26,4 @@ Ajouter le plugin docker pour pouvoir générer l'image docker ci-dessou :
                  <tag>${project.version}</tag>
              </configuration>
          </plugin>
+    
