@@ -68,6 +68,7 @@ public interface MicroserviceCoursProxy {
 
 * Rendez vous dans les fichiers Dockerfile pour voir à quoi ça ressemble
 * Rendez vous dans le fichier docker-compose.yml pour voir à quoi ça ressemble
+* noté que tous les microservices et le serveur doivent appartenir au même réseau spécifié dans le docker compose
 
 ### Maven multimodule
 
